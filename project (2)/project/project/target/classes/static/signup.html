@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <section>
+        <h1>Sign Up</h1><br><br>
+        <form id="signupForm">
+            <div class="inputbox">
+                <i class="fa fa-user" aria-hidden="true"></i>
+                <input type="text" id="username" name="username" required>
+                <label for="username">Name</label>
+            </div>
+			
+			<div class="inputbox">
+			    <i class="fa fa-envelope" aria-hidden="true"></i>
+			    <input type="email" id="email" name="email" required>
+			    <label for="email">Email</label>
+			</div>
+
+            <div class="inputbox">
+                <i class="fa fa-lock" aria-hidden="true"></i>
+                <input type="password" id="password" name="password" required minlength="6">
+                <label for="password">Password</label>
+            </div>
+
+            <div class="inputbox">
+                <i class="fa fa-lock" aria-hidden="true"></i>
+                <input type="password" id="passwordConfirm" name="passwordConfirm" required>
+                <label for="passwordConfirm">Confirm Password</label>
+            </div>
+
+            <button type="submit" id="submit">Sign Up</button>
+        </form>
+
+        <div class="register">
+            <p>Already have an account? <a href="/login.html">Log in</a></p>
+        </div>
+        <p id="message"></p>  
+    </section>
+
+    <script>
+        const signupForm = document.getElementById("signupForm");
+        const message = document.getElementById("message");
+
+        signupForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+            const passwordConfirm = document.getElementById("passwordConfirm").value;
+            const email = document.getElementById("email").value.trim();
+
+            if (!username || !email || !password) {
+                message.textContent = "All fields are required!";
+                message.classList.add("error");
+                return;
+            }
+
+            if (password !== passwordConfirm) {
+                message.textContent = "Passwords do not match!";
+                message.classList.add("error");
+                return;
+            }
+
+            if (password.length < 6) {
+                message.textContent = "Password must be at least 6 characters!";
+                message.classList.add("error");
+                return;
+            }
+
+            const data = { username, password, email };
+
+            fetch('/signup', {  
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                if (response.ok) {
+                    message.textContent = "Signup successful!";
+                    message.classList.remove("error");
+                    message.classList.add("success");
+                    setTimeout(() => window.location.href = "/login.html", 1500);
+                } else {
+                    message.textContent = "Signup failed! Username may exist or invalid data.";
+                    message.classList.add("error");
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                message.textContent = "Network error! Try again.";
+                message.classList.add("error");
+            });
+        });
+    </script>
+</body>
+</html>

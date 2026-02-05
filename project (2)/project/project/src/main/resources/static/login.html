@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <section>
+        <h1>Login</h1><br><br>
+        <form id="loginForm" action="/login" method="post"> 
+            <div class="inputbox">
+                <i class="fa fa-user" aria-hidden="true"></i>
+                <input type="text" id="username" name="username" required> 
+                <label for="username">Username</label>
+            </div>
+            <div class="inputbox">
+                <i class="fa fa-lock" aria-hidden="true"></i>
+                <input type="password" id="password" name="password" required>  
+                <label for="password">Password</label>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <div class="register">
+            <p>Don't have an account? <a href="/signup.html">Sign Up</a></p>
+        </div>
+        <p id="loginMessage"></p>
+    </section>
+
+	<!-- In the <script> section, expand the error check: -->
+		<script>
+		  const urlParams = new URLSearchParams(window.location.search);
+
+		  // Use has() to detect ?error (no value) or ?error=something
+		  if (urlParams.has('error')) {
+		    const msg = urlParams.get('error') || 'Invalid username or password.';
+		    document.getElementById('loginMessage').textContent = msg;
+		    document.getElementById('loginMessage').classList.add('error');
+		    console.log('Login error from server, url:', window.location.href);
+		  }
+
+		  // For logout Spring usually redirects to ?logout (no value), so use has() as well
+		  if (urlParams.has('logout')) {
+		    document.getElementById('loginMessage').textContent = 'Logged out successfully.';
+		    document.getElementById('loginMessage').classList.add('success');
+		  }
+		</script>
+
+
+</body>
+</html>
